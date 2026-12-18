@@ -168,3 +168,117 @@ item.display_info()
 
 ## -->Day 4: Exception Handling & File Handling<--
 
+# Step 1: Exception Handling
+
+class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+        self.available = True
+
+    def issue(self):
+        try:
+            if not self.available:
+                raise ValueError("Book is already issued!")
+
+            self.available = False
+            print("Book issued successfully!")
+
+        except ValueError as e:
+            print("Error:", e)
+
+        else:
+            print("Issue completed.")
+
+        finally:
+            print("Issue process completed.")
+
+
+book1 = Book("Python Basics", "Guido van Rossum")
+book1.issue()
+
+
+# Step 2: User-Defined Exceptions
+
+class LibraryError(Exception):
+    pass
+
+
+class MemberNotFoundError(LibraryError):
+    def __init__(self, name):
+        self.name = name
+        super().__init__(f"Member '{name}' not found!")
+
+
+try:
+    raise MemberNotFoundError("Shadab")
+
+except MemberNotFoundError as e:
+    print("Error:", e)
+
+
+# Step 3: File Handling (Write and Read)
+
+books = [
+    "Python Basics",
+    "Data Structure",
+    "Database Management",
+    "Operating Systems",
+    "Computer Networks"
+]
+
+# Write books to file
+with open("books.txt", "w") as f:
+    for book in books:
+        f.write(book + "\n")
+
+print("\nBooks written to file successfully!")
+
+# Read books from file
+with open("books.txt", "r") as f:
+    content = f.read()
+
+print("\nLibrary Books:")
+print(content)
+
+
+# Step 4: CSV File Handling
+
+import csv
+
+data = [
+    ["Title", "Author"],
+    ["Python Basics", "Guido van Rossum"],
+    ["Java", "James Gosling"],
+    ["C++", "Bjarne Stroustrup"]
+]
+
+# Write CSV file
+with open("books.csv", "w", newline="") as f:
+    writer = csv.writer(f)
+    writer.writerows(data)
+
+print("CSV file created successfully!")
+
+
+# Step 5: Pickle Serialization
+
+import pickle
+
+# Book object
+book = Book("Python Basics", "Guido van Rossum")
+
+# Save object in pickle file
+with open("book.pkl", "wb") as f:
+    pickle.dump(book, f)
+
+print("Book object saved successfully!")
+
+# Load object from pickle file
+with open("book.pkl", "rb") as f:
+    loaded_book = pickle.load(f)
+
+print("\nUnpickled Book Details:")
+print("Title:", loaded_book.title)
+print("Author:", loaded_book.author)
+print("Available:", loaded_book.available)

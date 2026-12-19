@@ -282,3 +282,202 @@ print("\nUnpickled Book Details:")
 print("Title:", loaded_book.title)
 print("Author:", loaded_book.author)
 print("Available:", loaded_book.available)
+
+
+## -->>Day: 5 GUI with Tkinter<--
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+# -------------------------------
+# Step 1: Create Main Window
+# -------------------------------
+
+root = tk.Tk()
+root.title("Library Management System")
+root.geometry("800x600")
+root.configure(bg="#f0f0f0")
+
+# -------------------------------
+# Step 2: Heading and Labels
+# -------------------------------
+
+title_label = tk.Label(
+    root,
+    text="Library Management System",
+    font=("Arial", 20, "bold"),
+    bg="#f0f0f0"
+)
+title_label.pack(pady=15)
+
+welcome_label = tk.Label(
+    root,
+    text="Welcome to Library",
+    font=("Arial", 12),
+    bg="#f0f0f0"
+)
+welcome_label.pack(pady=5)
+
+# -------------------------------
+# Step 3: Book Form (Grid Layout)
+# -------------------------------
+
+form_frame = tk.Frame(root, bg="#f0f0f0")
+form_frame.pack(pady=15)
+
+tk.Label(form_frame, text="Book Title:", bg="#f0f0f0").grid(
+    row=0, column=0, padx=10, pady=10, sticky="w"
+)
+
+title_entry = tk.Entry(form_frame, width=30)
+title_entry.grid(row=0, column=1, padx=10, pady=10)
+
+tk.Label(form_frame, text="Author:", bg="#f0f0f0").grid(
+    row=1, column=0, padx=10, pady=10, sticky="w"
+)
+
+author_entry = tk.Entry(form_frame, width=30)
+author_entry.grid(row=1, column=1, padx=10, pady=10)
+
+tk.Label(form_frame, text="Category:", bg="#f0f0f0").grid(
+    row=2, column=0, padx=10, pady=10, sticky="w"
+)
+
+category_box = ttk.Combobox(
+    form_frame,
+    values=["Programming", "Database", "Networking", "Other"],
+    width=27,
+    state="readonly"
+)
+category_box.grid(row=2, column=1, padx=10, pady=10)
+category_box.set("Programming")
+
+# -------------------------------
+# Step 4: Listbox
+# -------------------------------
+
+tk.Label(
+    root,
+    text="Available Books",
+    font=("Arial", 14, "bold"),
+    bg="#f0f0f0"
+).pack(pady=5)
+
+book_list = tk.Listbox(root, width=65, height=8)
+book_list.pack(pady=10)
+
+books = [
+    "Python Basics",
+    "Data Structure",
+    "Database Management",
+    "Operating Systems",
+    "Computer Networks"
+]
+
+for book in books:
+    book_list.insert(tk.END, book)
+
+# -------------------------------
+# Step 5: Event Handling
+# -------------------------------
+
+def add_book():
+    title = title_entry.get()
+    author = author_entry.get()
+    category = category_box.get()
+
+    if title == "" or author == "":
+        messagebox.showwarning(
+            "Warning", "Please enter book title and author!"
+        )
+        return
+
+    book_list.insert(
+        tk.END,
+        f"{title} - {author} ({category})"
+    )
+
+    messagebox.showinfo(
+        "Success", "Book added successfully!"
+    )
+
+    title_entry.delete(0, tk.END)
+    author_entry.delete(0, tk.END)
+
+
+def search_book(event=None):
+    search = search_entry.get().lower()
+
+    book_list.delete(0, tk.END)
+
+    for book in books:
+        if search in book.lower():
+            book_list.insert(tk.END, book)
+
+
+def show_selected():
+    selected = book_list.curselection()
+
+    if selected:
+        book = book_list.get(selected[0])
+        messagebox.showinfo("Selected Book", book)
+    else:
+        messagebox.showwarning(
+            "Warning", "Please select a book!"
+        )
+
+
+# -------------------------------
+# Step 6: Buttons
+# -------------------------------
+
+button_frame = tk.Frame(root, bg="#f0f0f0")
+button_frame.pack(pady=10)
+
+add_button = tk.Button(
+    button_frame,
+    text="Add Book",
+    command=add_book,
+    width=15
+)
+add_button.grid(row=0, column=0, padx=10)
+
+select_button = tk.Button(
+    button_frame,
+    text="View Selected",
+    command=show_selected,
+    width=15
+)
+select_button.grid(row=0, column=1, padx=10)
+
+# -------------------------------
+# Step 7: Search Box + Key Event
+# -------------------------------
+
+search_frame = tk.Frame(root, bg="#f0f0f0")
+search_frame.pack(pady=10)
+
+tk.Label(
+    search_frame,
+    text="Search Book:",
+    bg="#f0f0f0"
+).grid(row=0, column=0, padx=5)
+
+search_entry = tk.Entry(search_frame, width=30)
+search_entry.grid(row=0, column=1, padx=5)
+
+search_entry.bind("<KeyRelease>", search_book)
+
+# -------------------------------
+# Step 8: Mouse Event
+# -------------------------------
+
+def on_click(event):
+    print("Clicked at:", event.x, event.y)
+
+select_button.bind("<Button-1>", on_click)
+
+# -------------------------------
+# Step 9: Run Application
+# -------------------------------
+
+root.mainloop()

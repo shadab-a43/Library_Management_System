@@ -1,6 +1,9 @@
 
 import mysql.connector
 from mysql.connector import Error
+from getpass import getpass
+
+DB_PASSWORD = getpass("Enter MySQL root password: ")
 
 # --------------------------------
 # Step 1: Connect to MySQL
@@ -11,7 +14,7 @@ try:
     conn = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="your_password"
+        password=DB_PASSWORD
     )
 
     cursor = conn.cursor()
@@ -28,7 +31,7 @@ try:
     conn = mysql.connector.connect(
         host="localhost",
         user="root",
-        password="your_password",
+        password=DB_PASSWORD,
         database="library_management"
     )
 
@@ -204,8 +207,8 @@ try:
     # --------------------------------
 
     # CREATE
-    # add_book("Python Basics", "Guido van Rossum", 5)
-    # add_member("Shadab", "shadab@example.com")
+    add_book("Python Basics", "Guido van Rossum", 5)
+    add_member("Shadab", "shadab@example.com")
 
     # READ
     get_all_books()
